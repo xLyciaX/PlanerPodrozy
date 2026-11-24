@@ -17,7 +17,7 @@ interface PhotoDao {
         INNER JOIN trip_days ON trip_days.id = photos.dayId
         """,
     )
-    fun observeAllWithTripId(): Flow<List<PhotoWithTripId>>
+    fun observeAllWithTripId(): Flow<List<PhotoWithTripId>> // flow obserwuje zmiane i wysyla jak jest
 
     /** Wszystkie zdjęcia jednej podróży (ze wszystkich jej dni), po kolei: dzień, potem czas dodania. */
     @Query(
@@ -31,7 +31,7 @@ interface PhotoDao {
     fun observeByTrip(tripId: Long): Flow<List<PhotoEntity>>
 
     @Query("SELECT * FROM photos WHERE dayId = :dayId")
-    fun observeByDay(dayId: Long): Flow<List<PhotoEntity>>
+    fun observeByDay(dayId: Long): Flow<List<PhotoEntity>> // automatyczne odświeżanie-dane w górę
 
     /** Ścieżki plików wszystkich zdjęć podróży (do usunięcia razem z podróżą). */
     @Query(
@@ -53,5 +53,5 @@ interface PhotoDao {
     suspend fun insert(photo: PhotoEntity): Long
 
     @Delete
-    suspend fun delete(photo: PhotoEntity)
+    suspend fun delete(photo: PhotoEntity) // suspend jednorazowe
 }

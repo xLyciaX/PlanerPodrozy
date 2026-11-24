@@ -27,21 +27,21 @@ object Dimens {
     val FabClearance = 88.dp
 
     // Nagłówek „Moje podróże”
-    val ListHeaderHeight = 88.dp
+    val ListHeaderHeight = 68.dp
 
     // Karta podróży i baner
-    val TripCardImageHeight = 70.dp
-    val TripBannerHeight = 132.dp
+    val TripCardImageHeight = 150.dp
+    val TripBannerHeight = 140.dp
 
     // Kafelek dnia
-    val DayTileWidth = 100.dp
-    val DayTileImageHeight = 64.dp
+    val DayTileWidth = 120.dp
+    val DayTileImageHeight = 120.dp
 
     // Kadry dnia
     val PhotoRowHeight = 200.dp
 
     // Galeria
-    val GalleryThumbnailHeight = 80.dp
+    val GalleryThumbnailHeight = 180.dp
 
     // Multimedia
     val MediaHeaderHeight = 48.dp

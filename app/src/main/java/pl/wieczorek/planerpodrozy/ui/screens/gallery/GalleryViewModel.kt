@@ -8,7 +8,17 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import pl.wieczorek.planerpodrozy.data.repository.TripRepository
+import pl.wieczorek.planerpodrozy.domain.model.Photo
 import pl.wieczorek.planerpodrozy.domain.model.PhotoCategory
+
+data class GalleryUiState(
+    val tripName: String = "",
+    /** Zdjęcia po zastosowaniu filtra. */
+    val photos: List<Photo> = emptyList(),
+    /** Wybrany filtr; null = „Wszystkie”. */
+    val selectedCategory: PhotoCategory? = null,
+    val isLoading: Boolean = true,
+)
 
 class GalleryViewModel(tripId: Long, repository: TripRepository) : ViewModel() {
 

@@ -154,14 +154,6 @@ fun TripDetailScreen(
                 .padding(bottom = Dimens.SpaceXl),
         ) {
             TripBanner(detail)
-            Button(
-                onClick = onOpenGallery,
-                modifier = Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .padding(horizontal = Dimens.ScreenPadding),
-            ) {
-                Text(stringResource(R.string.trip_detail_gallery))
-            }
             SectionLabel(
                 text = stringResource(R.string.trip_detail_days),
                 modifier = Modifier.padding(horizontal = Dimens.ScreenPadding),
@@ -179,6 +171,14 @@ fun TripDetailScreen(
                         onClick = { onOpenDay(summary.day.id) },
                     )
                 }
+            }
+            Button(
+                onClick = onOpenGallery,
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .padding(horizontal = Dimens.ScreenPadding),
+            ) {
+                Text(stringResource(R.string.trip_detail_gallery))
             }
             // Etykieta z przyciskiem „+” (w makiecie etykieta ma mniejszy prawy margines na ten przycisk).
             SectionLabel(

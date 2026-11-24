@@ -55,8 +55,8 @@ fun DurationPill(
 @Composable
 fun SectionLabel(
     text: String,
-    modifier: Modifier = Modifier,
-    trailing: @Composable RowScope.() -> Unit = {},
+    modifier: Modifier = Modifier, // ustawienia estetyczne e konkretnej kolejnosci
+    trailing: @Composable RowScope.() -> Unit = {}, // dla notatki wkladamy tu button
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -82,7 +82,7 @@ fun LocationRow(text: String, modifier: Modifier = Modifier) {
     ) {
         Icon(
             imageVector = Icons.Outlined.LocationOn,
-            contentDescription = null,
+            contentDescription = null, // dla niewidomych
             tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.size(Dimens.IconS),
         )

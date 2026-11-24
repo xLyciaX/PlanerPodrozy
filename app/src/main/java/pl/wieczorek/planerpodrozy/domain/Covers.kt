@@ -1,4 +1,4 @@
-package pl.wieczorek.planerpodrozy.domain
+ package pl.wieczorek.planerpodrozy.domain
 
 import pl.wieczorek.planerpodrozy.domain.model.Photo
 

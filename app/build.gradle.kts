@@ -1,18 +1,18 @@
 plugins {
-    alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
-    alias(libs.plugins.kotlin.compose)
-    alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.ksp)
+    alias(libs.plugins.android.application) // aplikacja na Android
+    alias(libs.plugins.kotlin.android) // kod jest w kotlinie
+    alias(libs.plugins.kotlin.compose) // kompilator obsługuje @Composable
+    alias(libs.plugins.kotlin.serialization) // kompilator obsługuje @Serializable
+    alias(libs.plugins.ksp) // generator kodu, potrzebny Room
 }
 
 android {
     namespace = "pl.wieczorek.planerpodrozy"
-    compileSdk = 35
+    compileSdk = 35  // wersja Androida, z której API korzystamy przy kompilacji
 
     defaultConfig {
-        applicationId = "pl.wieczorek.planerpodrozy"
-        minSdk = 26
+        applicationId = "pl.wieczorek.planerpodrozy" // unikalny identyfikator aplikacji w telefonie i w Google Play
+        minSdk = 26 // Android 8
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
@@ -43,10 +43,10 @@ android {
 
 dependencies {
 
-    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.core.ktx) // app
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
-    implementation(platform(libs.androidx.compose.bom))
+    implementation(platform(libs.androidx.compose.bom)) // ustala wersje bibliotek
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
@@ -58,7 +58,7 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
-    ksp(libs.androidx.room.compiler)
+    ksp(libs.androidx.room.compiler) // compilation
     implementation(libs.coil.compose)
     implementation(libs.coil.video)
     implementation(libs.androidx.media3.exoplayer)

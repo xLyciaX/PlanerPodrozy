@@ -10,6 +10,20 @@ import kotlinx.coroutines.launch
 import pl.wieczorek.planerpodrozy.data.repository.TripRepository
 import java.time.LocalDate
 
+data class NewTripUiState(
+    val name: String = "",
+    val startDate: LocalDate? = null,
+    val endDate: LocalDate? = null,
+    val isDatePickerOpen: Boolean = false,
+    val isSaving: Boolean = false,
+    /** Po zapisie ekran wraca do listy. */
+    val isSaved: Boolean = false,
+) {
+    /** „Zapisz” jest aktywne dopiero, gdy podano nazwę i oba końce zakresu. */
+    val canSave: Boolean
+        get() = name.isNotBlank() && startDate != null && endDate != null && !isSaving
+}
+
 class NewTripViewModel(private val repository: TripRepository) : ViewModel() {
 
     private val _uiState = MutableStateFlow(NewTripUiState())

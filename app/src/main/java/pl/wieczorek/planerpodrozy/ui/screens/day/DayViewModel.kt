@@ -11,9 +11,20 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import pl.wieczorek.planerpodrozy.data.media.MediaStorage
 import pl.wieczorek.planerpodrozy.data.repository.DayRepository
+import pl.wieczorek.planerpodrozy.domain.model.DayDetail
 import pl.wieczorek.planerpodrozy.domain.model.PhotoCategory
 import pl.wieczorek.planerpodrozy.ui.media.PhotoPickTracker
 import pl.wieczorek.planerpodrozy.ui.media.PickedPhoto
+
+data class DayUiState(
+    /** null w trakcie ładowania albo gdy dnia nie ma. */
+    val detail: DayDetail? = null,
+    val isLoading: Boolean = true,
+    /** Kategoria pustego kadru, dla którego otwarty jest arkusz „Dodaj zdjęcie” (null = zamknięty). */
+    val photoSourceCategory: PhotoCategory? = null,
+    /** true, gdy nie udało się dodać zdjęcia (pokazujemy krótki komunikat). */
+    val showPhotoError: Boolean = false,
+)
 
 class DayViewModel(
     private val dayId: Long,

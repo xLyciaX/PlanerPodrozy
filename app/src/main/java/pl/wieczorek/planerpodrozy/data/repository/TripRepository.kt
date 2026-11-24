@@ -17,7 +17,6 @@ interface TripRepository {
     /** Nazwa podróży i wszystkie jej zdjęcia; null, gdy podróży nie ma. */
     fun observeGallery(tripId: Long): Flow<TripGallery?>
 
-    /** Zapisuje podróż i od razu tworzy jej dni (po jednym na datę). Zwraca id podróży. */
     /** Ustawia film podróży; poprzedni film (i jego plik) jest zastępowany. */
     suspend fun setVideo(tripId: Long, filePath: String)
 
@@ -27,5 +26,6 @@ interface TripRepository {
     /** Usuwa podróż razem z dniami, zdjęciami, filmem i notatką głosową (także z plikami). */
     suspend fun deleteTrip(tripId: Long)
 
+    /** Zapisuje podróż i od razu tworzy jej dni (po jednym na datę). Zwraca id podróży. */
     suspend fun createTrip(name: String, startDate: LocalDate, endDate: LocalDate): Long
 }

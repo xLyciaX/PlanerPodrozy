@@ -17,3 +17,4 @@ inline fun <reified VM : ViewModel> planerViewModel(crossinline create: (AppCont
         val app = this[APPLICATION_KEY] as PlanerApp
         create(app.container)
     }
+

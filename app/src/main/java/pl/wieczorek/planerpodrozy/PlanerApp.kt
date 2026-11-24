@@ -26,3 +26,8 @@ class PlanerApp : Application(), SingletonImageLoader.Factory {
             .components { add(VideoFrameDecoder.Factory()) }
             .build()
 }
+
+// navigation
+// mvvm
+// korutyny
+// ekrany, state, factory

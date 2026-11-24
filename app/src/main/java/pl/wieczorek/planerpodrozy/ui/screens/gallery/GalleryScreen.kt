@@ -70,7 +70,7 @@ fun GalleryScreen(
         modifier = modifier,
     ) { padding ->
         Column(
-            verticalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
+            verticalArrangement = Arrangement.spacedBy(Dimens.SpaceS),
             modifier = Modifier
                 .padding(padding)
                 .padding(top = Dimens.ScreenPadding)
@@ -137,9 +137,9 @@ private fun CategoryFilters(selected: PhotoCategory?, onSelect: (PhotoCategory?)
 @Composable
 private fun PhotoGrid(photos: List<Photo>) {
     LazyVerticalGrid(
-        columns = GridCells.Fixed(3),
-        horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS),
-        verticalArrangement = Arrangement.spacedBy(Dimens.SpaceS),
+        columns = GridCells.Fixed(2),
+        horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceXs),
+        verticalArrangement = Arrangement.spacedBy(Dimens.SpaceXs),
         contentPadding = PaddingValues(
             start = Dimens.ScreenPadding,
             end = Dimens.ScreenPadding,
@@ -154,7 +154,7 @@ private fun PhotoGrid(photos: List<Photo>) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(Dimens.GalleryThumbnailHeight)
-                    .clip(MaterialTheme.shapes.large),
+                    .clip(MaterialTheme.shapes.small),
             )
         }
     }
