@@ -14,6 +14,9 @@ import org.junit.rules.TestWatcher
 import org.junit.runner.Description
 import pl.wieczorek.planerpodrozy.data.local.AppDatabase
 import pl.wieczorek.planerpodrozy.data.media.AudioRecorder
+import pl.wieczorek.planerpodrozy.data.media.CameraPhoto
+import pl.wieczorek.planerpodrozy.data.media.FileMediaStorage
+import pl.wieczorek.planerpodrozy.data.media.MediaStorage
 import java.io.File
 
 /** Kontekst aplikacji dostarczany przez Robolectric (symulowany Android). */
@@ -65,4 +68,26 @@ class FakeAudioRecorder(
     override fun cancel() {
         cancelled = true
     }
+}
+
+/**
+ * Prawdziwy zapis plików, ale zdjęcie z aparatu dostaje adres file:// zamiast content://.
+ * FileProvider zapamiętuje katalog aplikacji z pierwszego testu, a Robolectric daje każdemu testowi nowy.
+ */
+class TestMediaStorage(
+    private val files: FileMediaStorage = FileMediaStorage(testContext),
+) : MediaStorage by files {
+    override fun createCameraPhoto(): CameraPhoto {
+        val path = createVoiceNoteFile().replace(".m4a", ".jpg")
+        return CameraPhoto(path = path, uri = Uri.fromFile(File(path)))
+    }
+}
+
+/** Usuwanie plików idzie w tle (Dispatchers.IO), więc czekamy chwilę, aż plik zniknie. */
+fun awaitDeleted(path: String): Boolean {
+    repeat(100) {
+        if (!File(path).exists()) return true
+        Thread.sleep(20)
+    }
+    return false
 }
