@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.compose) // kompilator obsługuje @Composable
     alias(libs.plugins.kotlin.serialization) // kompilator obsługuje @Serializable
     alias(libs.plugins.ksp) // generator kodu, potrzebny Room
+    jacoco // pomiar pokrycia kodu testami
 }
 
 android {
@@ -83,4 +84,12 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
+}
+
+// Robolectric ładuje klasy aplikacji własnym classloaderem; bez tego JaCoCo ich nie liczy do pokrycia.
+tasks.withType<Test>().configureEach {
+    extensions.configure<JacocoTaskExtension> {
+        isIncludeNoLocationClasses = true
+        excludes = listOf("jdk.internal.*")
+    }
 }
