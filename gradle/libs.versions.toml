@@ -14,6 +14,8 @@ kotlinxSerialization = "1.8.1"
 room = "2.7.2"
 coil = "3.2.0"
 media3 = "1.6.1"
+robolectric = "4.15.1"
+coroutinesTest = "1.10.2"
 
 # DRY dla bibliotek, wtyczek
 [libraries]
@@ -43,6 +45,8 @@ coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref 
 coil-video = { group = "io.coil-kt.coil3", name = "coil-video", version.ref = "coil" }
 androidx-media3-exoplayer = { group = "androidx.media3", name = "media3-exoplayer", version.ref = "media3" }
 androidx-media3-ui-compose = { group = "androidx.media3", name = "media3-ui-compose", version.ref = "media3" }
+robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" } # Android symulowany na JVM
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutinesTest" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

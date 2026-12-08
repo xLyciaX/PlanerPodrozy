@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.compose) // kompilator obsługuje @Composable
     alias(libs.plugins.kotlin.serialization) // kompilator obsługuje @Serializable
     alias(libs.plugins.ksp) // generator kodu, potrzebny Room
+    jacoco // pomiar pokrycia kodu testami
 }
 
 android {
@@ -21,6 +22,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Raport pokrycia testów jednostkowych: ./gradlew createDebugUnitTestCoverageReport
+            enableUnitTestCoverage = true
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(
@@ -38,6 +43,10 @@ android {
     }
     buildFeatures {
         compose = true
+    }
+    testOptions {
+        // Robolectric czyta zasoby aplikacji (strings.xml, czcionki) w testach jednostkowych.
+        unitTests.isIncludeAndroidResources = true
     }
 }
 
@@ -64,10 +73,23 @@ dependencies {
     implementation(libs.androidx.media3.exoplayer)
     implementation(libs.androidx.media3.ui.compose)
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.androidx.junit)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.ui.test.junit4)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
+}
+
+// Robolectric ładuje klasy aplikacji własnym classloaderem; bez tego JaCoCo ich nie liczy do pokrycia.
+tasks.withType<Test>().configureEach {
+    extensions.configure<JacocoTaskExtension> {
+        isIncludeNoLocationClasses = true
+        excludes = listOf("jdk.internal.*")
+    }
 }
